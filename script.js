@@ -411,7 +411,7 @@ function shareScore() {
   $(".score-modal-body").html(
     'Click Share to copy your score for sharing: <br/><br/><textarea rows="' +
       scoreLinesCount +
-      '" id="copyText" style="border: none; resize: none;">' +
+      '" id="copyText" style="border: none; resize: none; text-align: center;">' +
       scoreText +
       '</textarea><br><button class="share-button btn" id="shareScore" type="button" data-clipboard-target="#copyText" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Copied!">Share</button>'
   );
