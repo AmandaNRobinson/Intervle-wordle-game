@@ -32,21 +32,38 @@ const colorCode = {
   13: "",
 };
 
+// const emojiCode = {
+//   0: "\uD83E\uDD73",
+//   1: "\uD83E\uDD75",
+//   2: "\uD83D\uDD25",
+//   3: "\uD83D\uDD25",
+//   4: "\uD83C\uDF24",
+//   5: "\uD83C\uDF24",
+//   6: "\u2601",
+//   7: "\u2601",
+//   8: "\uD83D\uDCA7",
+//   9: "\uD83D\uDCA7",
+//   10: "\uD83E\uDDCA",
+//   11: "\uD83E\uDDCA",
+//   12: "\uD83E\uDD76",
+//   13: "\uD83E\uDD76",
+// };
+
 const emojiCode = {
-  0: "\uD83E\uDD73",
-  1: "\uD83E\uDD75",
-  2: "\uD83D\uDD25",
-  3: "\uD83D\uDD25",
-  4: "\uD83C\uDF24",
-  5: "\uD83C\uDF24",
-  6: "\u2601",
-  7: "\u2601",
-  8: "\uD83D\uDCA7",
-  9: "\uD83D\uDCA7",
-  10: "\uD83E\uDDCA",
-  11: "\uD83E\uDDCA",
-  12: "\uD83E\uDD76",
-  13: "\uD83E\uDD76",
+  0: "\u{1F7E9}",
+  1: "\u{1F7E7}",
+  2: "\u{1F7E7}",
+  3: "\u{1F7E8}",
+  4: "\u{1F7E8}",
+  5: "\u{1F7E6}",
+  6: "\u{1F7E6}",
+  7: "\u{1F7EA}",
+  8: "\u{1F7EA}",
+  9: "\u{2B1C}",
+  10: "\u{2B1C}",
+  11: "\u{2B1C}",
+  12: "\u{2B1C}",
+  13: "\u{2B1C}",
 };
 
 const qwerty = [
