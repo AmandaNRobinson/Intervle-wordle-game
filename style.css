@@ -175,6 +175,7 @@ rules-modal-body li {
 
 .guess-explanation ul {
   margin: 0px;
+  padding-inline-start: 0;
   list-style-type: none;
   width: 450px;
 }
