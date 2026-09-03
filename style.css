@@ -140,6 +140,7 @@ rules-modal-body li {
   display: flex;
   flex-direction: column;
   align-items: center;
+  max-width: 100% !important;
 }
 
 .example-title {
@@ -177,7 +178,8 @@ rules-modal-body li {
   margin: 0px;
   padding-inline-start: 0;
   list-style-type: none;
-  width: 450px;
+  /* width: 450px; */
+  max-width: 100% !important;
 }
 
 .guess-explanation li {
