@@ -370,7 +370,7 @@ function shareScore() {
   gameNum = daysSinceEpoch - 19540;
 
   scoreVal = attempts;
-  if (attempts > 8) {
+  if (attempts > 6) {
     scoreVal = "X";
   }
 
@@ -400,7 +400,7 @@ function shareScore() {
     gameNum +
     " " +
     scoreVal +
-    "/8" +
+    "/6" +
     // gameMods +
     "\n" +
     showGuesses;
