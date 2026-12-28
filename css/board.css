@@ -1,18 +1,35 @@
+/* Keys and tiles grow with the screen so the game fills its height.
+   Each clamp() is: smallest size, preferred size, largest size. */
 .game-board {
+  --key-height: clamp(44px, 7.5dvh, 80px);
+  --section-gap: 14px; /* Around the board, buttons and keyboard */
+
+  /* Height of everything except the tiles and keys: top bar, buttons and gaps */
+  --other-height: 245px;
+  --tile-from-height: calc((100dvh - var(--other-height) - 3 * var(--key-height)) / 6);
+  --tile-from-width: calc((95vw - 52px) / 5); /* 52px is the gaps and padding */
+  --tile-size: clamp(2.5rem, min(var(--tile-from-height), var(--tile-from-width)), 7rem);
+
   display: flex;
   flex-direction: column;
+  flex: 1 0 auto; /* Takes up all the space under the top bar */
+  justify-content: space-evenly; /* Shares any spare height between the gaps */
+  align-items: center;
   width: 100%;
   max-width: 640px;
-  height: calc(100% - 65px);
   margin: 0 auto;
 }
 
 .grid-holder {
   display: flex;
-  flex-grow: 1;
   justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  width: 100%;
+  margin-top: var(--section-gap);
+}
+
+.grid-holder .guess-grid {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .guess-grid {
@@ -37,11 +54,11 @@
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  width: 4rem;
-  height: 4rem;
+  width: var(--tile-size);
+  height: var(--tile-size);
   border: 2px solid var(--color-border);
   border-radius: 0.25rem;
-  font-size: 2rem;
+  font-size: calc(var(--tile-size) / 2);
   font-weight: bold;
   line-height: 1;
   text-transform: uppercase;
@@ -55,11 +72,6 @@
 @media (max-width: 700px) {
   .game-board {
     width: 95%;
-  }
-
-  .guess-box {
-    width: 3rem;
-    height: 3rem;
   }
 }
 

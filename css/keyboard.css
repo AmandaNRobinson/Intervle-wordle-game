@@ -1,18 +1,12 @@
-/* Change the keyboard's size here. Everything below follows these values. */
+/* Change the keyboard's size here. Everything below follows these values.
+   --key-height is set in board.css, because the tiles are sized around it. */
 .keyboard-holder {
-  --key-height: 48px;
   --key-gap: 6px;
   --row-gap: 8px;
   --toggle-min-width: 56px; /* Fits the word QWERTY */
 
   /* A tenth of the row, after taking out the 9 gaps between 10 keys */
   --key-width: calc((100% - 9 * var(--key-gap)) / 10);
-}
-
-@media (min-width: 701px) {
-  .keyboard-holder {
-    --key-height: 60px;
-  }
 }
 
 /* ---------- Layout ---------- */
@@ -22,7 +16,7 @@
   flex-direction: column;
   gap: var(--row-gap);
   width: 100%;
-  margin: 12px auto;
+  margin: var(--section-gap) auto;
 }
 
 /* Keys have no height of their own: they stretch to fill the row */
