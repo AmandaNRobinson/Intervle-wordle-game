@@ -10,6 +10,4 @@
 <br/>
 <br/>
 
-Intervle is a wordle spin-off I made during summer 2023[^1].
-
-[^1]: I plan to remake this using Node.js, TypeScript, and React
+Intervle is a wordle spin-off I made during summer 2023.
