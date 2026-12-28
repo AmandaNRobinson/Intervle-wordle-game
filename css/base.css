@@ -16,6 +16,25 @@
   --color-border-filled: #a7adaf;
   --color-key: #d3d6da;
   --color-key-active: #b7babd;
+  --color-key-text: #000;
+  --color-toggle: #ccc;
+}
+
+/* Bootstrap handles the page, text and popup colors in dark mode */
+[data-bs-theme="dark"] {
+  --color-correct: #70ae6b;
+  --color-1-2-away: #ec875c;
+  --color-3-4-away: #e4ad54;
+  --color-5-6-away: #59b6e8;
+  --color-7-8-away: #6978ee;
+
+  --color-blue: #5b9bf0;
+  --color-border: #495057;
+  --color-border-filled: #868e96;
+  --color-key: #5c636a;
+  --color-key-active: #747b82;
+  --color-key-text: #fff;
+  --color-toggle: #5c636a;
 }
 
 html {

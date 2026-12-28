@@ -145,7 +145,39 @@ $(document).ready(function () {
   $(".color-key-button").on("click", function () {
     $(this).toggleClass("selected");
   })
+
+  // The starting theme is set in index.html, before the page is drawn
+  $(".theme-toggle").on("click", function () {
+    this.blur(); // Otherwise pressing Enter to guess would click it again
+    var theme = getTheme() === "dark" ? "light" : "dark";
+    setTheme(theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+      // Storage is blocked, so the choice only lasts until the page is closed
+    }
+    themeChosen = true;
+  });
+
+  // Follow the device setting until the player picks a theme
+  var themeChosen = false;
+  try {
+    themeChosen = localStorage.getItem("theme") !== null;
+  } catch (e) {}
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
+    if (!themeChosen) {
+      setTheme(event.matches ? "dark" : "light");
+    }
+  });
 });
+
+function getTheme() {
+  return document.documentElement.getAttribute("data-bs-theme");
+}
+
+function setTheme(theme) {
+  document.documentElement.setAttribute("data-bs-theme", theme);
+}
 
 function handleLetter(keyPressed) {
   if (gameOver) {

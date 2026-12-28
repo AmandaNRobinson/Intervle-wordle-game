@@ -94,5 +94,11 @@
 
 .share-button:hover {
   border: solid 2px var(--color-correct);
-  background-color: #fff;
+  background-color: var(--bs-body-bg);
+}
+
+/* The score text, also added by shareScore() */
+#copyText {
+  background-color: transparent;
+  color: inherit;
 }
