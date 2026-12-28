@@ -1,0 +1,96 @@
+.game-board {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  height: calc(100% - 65px);
+  margin: 0 auto;
+}
+
+.grid-holder {
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.guess-grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 300px;
+  padding: 10px;
+}
+
+.guess-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.guess-box {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid var(--color-border);
+  border-radius: 0.25rem;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.contains-guess {
+  border-color: var(--color-border-filled);
+}
+
+@media (max-width: 700px) {
+  .game-board {
+    width: 95%;
+  }
+
+  .guess-box {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* ---------- Distance colors ----------
+   Applied by colorCode in script.js, and used in the color key */
+
+.correct-letter,
+.two-away,
+.four-away,
+.eight-away,
+.twelve-away {
+  border: 0;
+  color: #fff;
+}
+
+.correct-letter {
+  background-color: var(--color-correct);
+}
+
+.two-away {
+  background-color: var(--color-1-2-away);
+}
+
+.four-away {
+  background-color: var(--color-3-4-away);
+}
+
+.eight-away {
+  background-color: var(--color-5-6-away);
+}
+
+.twelve-away {
+  background-color: var(--color-7-8-away);
+}

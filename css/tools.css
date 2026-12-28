@@ -1,0 +1,146 @@
+/* Everything below the guess grid, including the keyboard */
+.bottom-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 4px 0 8px;
+}
+
+.tool-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.color-key-button,
+.possible-letters-button {
+  border-width: 2px;
+  font-weight: bold;
+}
+
+.color-key-button {
+  margin-right: 0.5rem;
+  border-color: var(--color-1-2-away);
+  color: var(--color-1-2-away);
+}
+
+.color-key-button:hover,
+.color-key-button.selected {
+  border-color: var(--color-1-2-away);
+  background-color: var(--color-1-2-away);
+  color: white;
+}
+
+.possible-letters-button {
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+}
+
+.possible-letters-button:hover {
+  border-color: var(--color-blue);
+  background-color: var(--color-blue);
+  color: white;
+}
+
+/* ---------- Color key ---------- */
+
+.key-container {
+  margin: auto;
+}
+
+.key-title {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.color-key,
+.temp-key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-key-box {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding-top: 6px;
+  border-radius: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: bold;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.color-key-box.far-away {
+  border: 2px solid var(--color-border);
+}
+
+@media (min-width: 455px) {
+  .color-key-box {
+    width: 3.75rem;
+    height: 3.75rem;
+    padding-top: 8px;
+    border: 1px solid #fff;
+  }
+
+  .key-label {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .correct-key .key-label {
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- Possible letters ---------- */
+
+.show-letters-holder {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: auto;
+}
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 300px;
+  margin: auto;
+  padding-top: 4px;
+}
+
+.possible-letter-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  box-sizing: border-box;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid var(--color-border);
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.possible-letter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

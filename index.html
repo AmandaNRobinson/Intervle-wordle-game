@@ -22,7 +22,12 @@
       integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
       crossorigin="anonymous"
     />
-    <link href="style.css" rel="stylesheet" type="text/css" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/navbar.css" rel="stylesheet" />
+    <link href="css/modals.css" rel="stylesheet" />
+    <link href="css/board.css" rel="stylesheet" />
+    <link href="css/tools.css" rel="stylesheet" />
+    <link href="css/keyboard.css" rel="stylesheet" />
 
     <!-- Fonts: -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,27 +40,6 @@
       href="https://fonts.googleapis.com/css2?family=Agdasima:wght@400;700&family=Ubuntu:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <style>
-      /* Styling for the ladybug container */
-      .ladybug {
-        position: fixed;
-        bottom: 0;
-        left: -200px; /* Initial position outside the visible area */
-        width: 400px;
-        height: 200px;
-        animation: flyLadybug 5s linear infinite; /* Adjust animation duration as desired */
-      }
-
-      /* Keyframes for ladybug flying animation */
-      @keyframes flyLadybug {
-        0% {
-          transform: translateX(-100%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-      }
-    </style>
   </head>
 
   <body>
@@ -122,7 +106,7 @@
             ></button>
           </div>
           <div class="modal-body rules-modal-body">
-            <h4>Guess the word in 6 or fewer tries!</h4>
+            <h4>Guess the word in 6 tries!</h4>
             <ul>
               <li>Each guess must be a valid 5-letter word.</li>
               <li>
@@ -136,7 +120,7 @@
               <li>The alphabet loops. E.g. "Z" is 3 letters away from "C"</li>
             </ul>
             <div class="examples">
-              <h5 class="example-title"><strong>Example</strong></h5>
+              <h5 class="example-title">Example</h5>
               <div class="guess-grid container example-grid">
                 <span>Guess:</span>
                 <div class="guess-row row-1 example-row">
@@ -161,6 +145,7 @@
                   <li><b>E</b> is 5 or 6 letters away from the second letter</li>
                   <li><b>B</b> is the correct third letter of the target word</li>
                   <li><b>R</b> and <b>A</b> are each more than 8 letters away from the letters in their respective positions</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -217,151 +202,8 @@
 
     <div class="game-board">
       <div class="grid-holder">
-        <div class="guess-grid container">
-          <div class="row g-1 guess-row row-1 current-row">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1 current-box"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <div class="row g-1 guess-row row-2">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <div class="row g-1 guess-row row-3">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <div class="row g-1 guess-row row-4">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <div class="row g-1 guess-row row-5">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <div class="row g-1 guess-row row-6">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <!-- <div class="row g-1 guess-row row-7">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div>
-
-          <div class="row g-1 guess-row row-8">
-            <div class="col-5 guess-col">
-              <div class="guess-box box-1"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-2"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-3"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-4"></div>
-            </div>
-            <div class="col-5 guess-col">
-              <div class="guess-box box-5"></div>
-            </div>
-          </div> -->
-        </div>
+        <!-- Rows are generated by render.js -->
+        <div class="guess-grid container" id="guess-grid"></div>
       </div>
 
       <div class="bottom-section">
@@ -411,106 +253,22 @@
               <div class="color-key-box far-away">
                 <h6 class="key-label">9+</h6>
               </div>
-              <!-- <div class="color-key-box ten-away">
-                <h6 class="key-label">10-11</h6>
-              </div>
-              <div class="color-key-box twelve-away">
-                <h6 class="key-label">12-13</h6> -->
-              </div>
             </div>
           </div>
-          <!-- <div class="key-info">
-            <h6 class="key-correct">Correct</h6>
-            <h6 class="key-closest">Closest</h6>
-            <h6 class="key-farthest">Farthest</h6>
-          </div> -->
         </div>
 
         <div class="show-letters-holder collapse" id="poss-letters">
-          <div class="row g-1 letter-grid">
-            <div class="col-5 possible-letter-box box-1">
-              <div class="possible-letter option-1"></div>
-              <div class="possible-letter option-2"></div>
-              <div class="possible-letter option-3"></div>
-              <div class="possible-letter option-4"></div>
-            </div>
-
-            <div class="col-5 possible-letter-box box-2">
-              <div class="possible-letter option-1"></div>
-              <div class="possible-letter option-2"></div>
-              <div class="possible-letter option-3"></div>
-              <div class="possible-letter option-4"></div>
-            </div>
-
-            <div class="col-5 possible-letter-box box-3">
-              <div class="possible-letter option-1"></div>
-              <div class="possible-letter option-2"></div>
-              <div class="possible-letter option-3"></div>
-              <div class="possible-letter option-4"></div>
-            </div>
-
-            <div class="col-5 possible-letter-box box-4">
-              <div class="possible-letter option-1"></div>
-              <div class="possible-letter option-2"></div>
-              <div class="possible-letter option-3"></div>
-              <div class="possible-letter option-4"></div>
-            </div>
-
-            <div class="col-5 possible-letter-box box-5">
-              <div class="possible-letter option-1"></div>
-              <div class="possible-letter option-2"></div>
-              <div class="possible-letter option-3"></div>
-              <div class="possible-letter option-4"></div>
-            </div>
-          </div>
+          <!-- Boxes are generated by render.js -->
+          <div class="row g-1 letter-grid" id="letter-grid"></div>
         </div>
 
-        <div class="keyboard-holder">
-          <div class="keyboard-row">
-            <button type="btn" class="keyboard-key letter-key">q</button>
-            <button type="btn" class="keyboard-key letter-key">w</button>
-            <button type="btn" class="keyboard-key letter-key">e</button>
-            <button type="btn" class="keyboard-key letter-key">r</button>
-            <button type="btn" class="keyboard-key letter-key">t</button>
-            <button type="btn" class="keyboard-key letter-key">y</button>
-            <button type="btn" class="keyboard-key letter-key">u</button>
-            <button type="btn" class="keyboard-key letter-key">i</button>
-            <button type="btn" class="keyboard-key letter-key">o</button>
-            <button type="btn" class="keyboard-key letter-key">p</button>
-          </div>
-          <div class="keyboard-row">
-            <!-- <div class="keyboard-spacer"></div> -->
-            <label class="keyboard-toggle">
-              <input type="checkbox" class="keyboard-checkbox"></input>
-              <span class="keyboard-slider"></span>
-              <label for="checkbox" data-on="ABCDE" data-off="QWERTY" class="keyboard-labels"></label>
-            </label>
-            <button type="btn" class="keyboard-key letter-key">a</button>
-            <button type="btn" class="keyboard-key letter-key">s</button>
-            <button type="btn" class="keyboard-key letter-key">d</button>
-            <button type="btn" class="keyboard-key letter-key">f</button>
-            <button type="btn" class="keyboard-key letter-key">g</button>
-            <button type="btn" class="keyboard-key letter-key">h</button>
-            <button type="btn" class="keyboard-key letter-key">j</button>
-            <button type="btn" class="keyboard-key letter-key">k</button>
-            <button type="btn" class="keyboard-key letter-key">l</button>
-            <!-- <div class="keyboard-spacer"></div> -->
-          </div>
-          <div class="keyboard-row">
-            <button type="btn" class="enter-key keyboard-key">enter</button>
-            <button type="btn" class="keyboard-key letter-key">z</button>
-            <button type="btn" class="keyboard-key letter-key">x</button>
-            <button type="btn" class="keyboard-key letter-key">c</button>
-            <button type="btn" class="keyboard-key letter-key">v</button>
-            <button type="btn" class="keyboard-key letter-key">b</button>
-            <button type="btn" class="keyboard-key letter-key">n</button>
-            <button type="btn" class="keyboard-key letter-key">m</button>
-            <button type="btn" class="backspace-key keyboard-key">&#x232B;</button>
-          </div>
-        </div>
+        <!-- Keys are generated by render.js -->
+        <div class="keyboard-holder" id="keyboard"></div>
       </div>
     </div>
 
+    <!-- Runs first so the board appears before the libraries load -->
+    <script src="render.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prettier/3.0.0/standalone.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="script.js"></script>

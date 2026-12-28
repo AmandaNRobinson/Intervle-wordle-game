@@ -66,69 +66,13 @@ const emojiCode = {
   13: "\u{2B1C}",
 };
 
-const qwerty = [
-  "q",
-  "w",
-  "e",
-  "r",
-  "t",
-  "y",
-  "u",
-  "i",
-  "o",
-  "p",
-  "a",
-  "s",
-  "d",
-  "f",
-  "g",
-  "h",
-  "j",
-  "k",
-  "l",
-  "z",
-  "x",
-  "c",
-  "v",
-  "b",
-  "n",
-  "m",
-];
-const alpha = [
-  "a",
-  "b",
-  "c",
-  "d",
-  "e",
-  "f",
-  "g",
-  "h",
-  "i",
-  "j",
-  "k",
-  "l",
-  "m",
-  "n",
-  "o",
-  "p",
-  "q",
-  "r",
-  "s",
-  "t",
-  "u",
-  "v",
-  "w",
-  "x",
-  "y",
-  "z",
-];
-
 var target = "zebra";
 var allDists = [[]];
 var allGuesses = [[]];
 
 var guessLetters = [];
 var attempts = 0;
+var gameOver = false; // Set once the word is found or the guesses run out
 
 // var lettersSeen = false;
 
@@ -139,15 +83,17 @@ $(document).ready(function () {
   setTargetDaily();
 
   document.addEventListener("keydown", function (event) {
-    var keyCode = event.keyCode || event.which;
-    var keyPressed = String.fromCharCode(keyCode);
+    // Leave browser shortcuts such as Ctrl+R and Cmd+C alone
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
 
-    setTimeout(buttonAnimate(keyCode), 200);
-    if (isLetter(keyPressed)) {
-      handleLetter(keyPressed);
-    } else if (isBackspaceKeyCode(keyCode)) {
+    buttonAnimate(event.key);
+    if (isLetter(event.key)) {
+      handleLetter(event.key);
+    } else if (event.key === "Backspace") {
       handleBackspace();
-    } else if (isEnterKeyCode(keyCode)) {
+    } else if (event.key === "Enter") {
       handleEnter();
     }
   });
@@ -168,7 +114,7 @@ $(document).ready(function () {
   }
 
   $(".keyboard-checkbox").on("change", function () {
-    changeKeyboard(this);
+    setKeyboardLayout(this.checked ? "alpha" : "qwerty");
   });
 
   // $(".possible-letters-button").addEventListener("click", function () {
@@ -181,6 +127,10 @@ $(document).ready(function () {
 });
 
 function handleLetter(keyPressed) {
+  if (gameOver) {
+    return;
+  }
+
   let currentBox = $(".current-box");
   if (currentBox.length) {
     currentBox.html(keyPressed.toString());
@@ -212,6 +162,10 @@ function handleLetter(keyPressed) {
 }
 
 function handleBackspace() {
+  if (gameOver) {
+    return;
+  }
+
   let currentBox = $(".current-box");
 
   // We check if either:
@@ -257,16 +211,20 @@ function handleBackspace() {
 }
 
 function handleEnter() {
+  if (gameOver) {
+    return;
+  }
+
   let currentBox = $(".current-box");
 
   if (!currentBox.length) {
     //check if valid guess
     //convert guessLetters to a lowercase String, guessWord
     var guessWord = guessLetters.join("").toLowerCase();
-    allGuesses.push(guessWord);
     //console.log("got here!");
     //compare guessWord with the possible guesses
     if (guessOptions.has(guessWord)) {
+      allGuesses.push(guessWord);
       compareGuess(guessWord);
     } else {
       alert(guessWord + " is Not a valid guess :(");
@@ -274,15 +232,21 @@ function handleEnter() {
   }
 }
 
-function buttonAnimate(keyCode) {
-  var keyPressed = String.fromCharCode(keyCode);
-  if (isLetter(keyPressed)) {
-    var activeButton = $("." + keyPressed.toLowerCase());
-  } else if (isBackspaceKeyCode(keyCode)) {
-    var activeButton = $(".backspace-key");
-  } else if (isEnterKeyCode(keyCode)) {
-    var activeButton = $(".enter-key");
+// Briefly highlights the on-screen key that matches a physical key press
+function buttonAnimate(key) {
+  var activeButton;
+  if (isLetter(key)) {
+    activeButton = $(".letter-key").filter(function () {
+      return $(this).text() === key.toLowerCase();
+    });
+  } else if (key === "Backspace") {
+    activeButton = $(".backspace-key");
+  } else if (key === "Enter") {
+    activeButton = $(".enter-key");
+  } else {
+    return;
   }
+
   activeButton.addClass("pressed-key");
   setTimeout(function () {
     activeButton.removeClass("pressed-key");
@@ -313,6 +277,11 @@ function compareGuess(guessWord) {
     allDists.push(guessVals);
     guessResults();
     showLetters();
+
+    // ROWS is defined in render.js
+    if (attempts >= ROWS) {
+      outOfTurns();
+    }
   }
 }
 
@@ -348,17 +317,17 @@ function foundAnswer() {
     .children(".box-1")
     .removeClass("current-box");
   // alert("Great Job! You got the word in " + attempts + " attempts!");
-  shareScore();
+  shareScore(true);
 }
 
 function outOfTurns() {
-  alert(
-    "Aw drat! Out of turns :/\nThe target word was " + target.toUpperCase()
-  );
-  shareScore();
+  shareScore(false);
 }
 
-function shareScore() {
+// Ends the game and shows the score popup
+function shareScore(won) {
+  gameOver = true;
+
   var gameNum;
   var scoreVal;
   // var gameMods = " ";
@@ -370,7 +339,7 @@ function shareScore() {
   gameNum = daysSinceEpoch - 19540;
 
   scoreVal = attempts;
-  if (attempts > 6) {
+  if (!won) {
     scoreVal = "X";
   }
 
@@ -392,7 +361,9 @@ function shareScore() {
   $("#scoreModal").modal("show");
 
   $(".score-modal-title").html(
-    "Great Job! You got the word in " + attempts + " attempts!"
+    won
+      ? "Great Job! You got the word in " + attempts + " attempts!"
+      : "Aw drat! Out of turns :/ The word was " + target.toUpperCase()
   );
 
   var scoreText =
@@ -508,34 +479,11 @@ function showLetters() {
   }
 }
 
-function toAlphaKeyboard() {
-  var letterKeys = $(".letter-key");
-  for (var i = 0; i < 26; i++) {
-    currentLetter = letterKeys.eq(i);
-    //currentLetter = $("." + qwerty[i]);
-    currentLetter.html(alpha[i]);
-    currentLetter.removeClass(qwerty[i]);
-    currentLetter.addClass(alpha[i]);
-  }
-}
-
-function toQwertyKeyboard() {
-  var letterKeys = $(".letter-key");
-  for (var i = 0; i < 26; i++) {
-    currentLetter = letterKeys.eq(i);
-    //currentLetter = $("." + alpha[i]);
-    currentLetter.html(qwerty[i]);
-    currentLetter.removeClass(alpha[i]);
-    currentLetter.addClass(qwerty[i]);
-  }
-}
-
-function changeKeyboard(ele) {
-  if ($(ele).prop("checked") == true) {
-    toAlphaKeyboard();
-  } else if ($(ele).prop("checked") == false) {
-    toQwertyKeyboard();
-  }
+// Relabels the letter keys. LAYOUTS is defined in render.js
+function setKeyboardLayout(name) {
+  $(".letter-key").each(function (i) {
+    $(this).text(LAYOUTS[name][i]);
+  });
 }
 
 function setTargetDaily() {
@@ -550,16 +498,9 @@ function setTargetEndless() {
   //alert("today's word is definitely not: " + target);
 }
 
+// True for a single letter, so key names like "Shift" and "F5" don't count
 function isLetter(character) {
-  return /[a-zA-Z]/.test(character);
-}
-
-function isBackspaceKeyCode(keyCode) {
-  return keyCode == 8;
-}
-
-function isEnterKeyCode(keyCode) {
-  return keyCode == 13;
+  return /^[a-zA-Z]$/.test(character);
 }
 
 /*

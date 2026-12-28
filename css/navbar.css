@@ -1,0 +1,66 @@
+.top-bar {
+  position: relative;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 700;
+  text-align: center;
+}
+
+.nav-left {
+  display: flex;
+  width: 100px;
+  margin-right: auto;
+}
+
+.nav-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.nav-right {
+  display: flex;
+  justify-content: flex-end;
+  width: 100px;
+  margin: auto 0.5em auto auto;
+}
+
+/* Hidden until unlimited mode is ready */
+.change-game-mode {
+  display: none;
+  margin-left: 0.5em;
+}
+
+.stumple-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  font-size: 1.75em;
+}
+
+.bi-question-circle {
+  margin-right: 0.5rem;
+}
+
+@media (min-width: 415px) {
+  .top-bar {
+    height: 65px;
+  }
+
+  .nav-left,
+  .nav-right {
+    width: 200px;
+  }
+
+  .stumple-logo {
+    height: 100%;
+    padding: 0.25em 0;
+    font-size: 2em;
+  }
+}

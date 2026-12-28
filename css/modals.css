@@ -1,0 +1,98 @@
+/* ---------- Rules ---------- */
+
+.rules-modal-title {
+  font-weight: bold;
+}
+
+.rules-modal-body h4 {
+  font-weight: 450;
+  text-align: center;
+}
+
+.rules-modal-body ul {
+  list-style-type: "- ";
+}
+
+.rules-modal-body li {
+  margin-bottom: 4px;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.example-title {
+  font-size: 20px;
+  font-weight: 550;
+}
+
+/* The example reuses the guess grid's classes (board.css) at a smaller size.
+   Doubled-up selectors make sure these win over the originals. */
+.guess-grid.example-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 0;
+  padding-left: 0;
+}
+
+.guess-row.example-row {
+  width: 200px;
+}
+
+.guess-box.example-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.8rem;
+}
+
+.close-rules {
+  background-color: #82888c;
+  border-color: #82888c;
+}
+
+.close-rules:hover {
+  background-color: #767b7f;
+  border-color: #767b7f;
+}
+
+@media (max-width: 700px) {
+  .rules-modal-body {
+    font-size: 14px;
+  }
+
+  .rules-modal-body h4 {
+    font-size: 20px;
+  }
+
+  .example-title {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Score ---------- */
+
+.score-modal-body {
+  margin: auto;
+  text-align: center;
+}
+
+/* Added to the page by shareScore() in script.js */
+.share-button {
+  width: 121px;
+  height: 36px;
+  border: solid 2px var(--color-correct);
+  border-radius: 104px;
+  background-color: var(--color-correct);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.share-button:hover {
+  border: solid 2px var(--color-correct);
+  background-color: #fff;
+}

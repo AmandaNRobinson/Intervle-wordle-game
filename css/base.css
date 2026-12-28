@@ -1,0 +1,29 @@
+/* TO DO:
+- Fix button formatting
+- Fix color code formatting
+- Make an easy mode indicator for using possible letters
+*/
+
+:root {
+  /* How far a letter is from the target */
+  --color-correct: #86c281;
+  --color-1-2-away: #ff9e78;
+  --color-3-4-away: #ffc478;
+  --color-5-6-away: #78d0ff;
+  --color-7-8-away: #7888ff;
+
+  --color-blue: #78b1ff;
+  --color-border: #d3d6da;
+  --color-border-filled: #a7adaf;
+  --color-key: #d3d6da;
+  --color-key-active: #b7babd;
+}
+
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "Ubuntu", sans-serif;
+}
