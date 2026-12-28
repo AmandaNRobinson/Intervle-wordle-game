@@ -10,4 +10,4 @@
 <br/>
 <br/>
 
-Intervle is a wordle spin-off I made during summer 2023.
+Intervle is a wordle spin-off I made during summer 2023
