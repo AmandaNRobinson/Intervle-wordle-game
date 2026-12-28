@@ -74,7 +74,9 @@ var guessLetters = [];
 var attempts = 0;
 var gameOver = false; // Set once the word is found or the guesses run out
 
-// var lettersSeen = false;
+// Added to the shared score when the player used Possible Letters
+const LETTERS_SEEN_SYMBOL = " \u{1F4A1}"; // Light bulb
+var lettersSeen = false;
 
 $(document).ready(function () {
   $("#rulesModal").modal("show");
@@ -85,6 +87,11 @@ $(document).ready(function () {
   document.addEventListener("keydown", function (event) {
     // Leave browser shortcuts such as Ctrl+R and Cmd+C alone
     if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+
+    // Don't type into the game behind an open popup
+    if ($(".modal.show").length) {
       return;
     }
 
@@ -117,9 +124,23 @@ $(document).ready(function () {
     setKeyboardLayout(this.checked ? "alpha" : "qwerty");
   });
 
-  // $(".possible-letters-button").addEventListener("click", function () {
-  //   lettersSeen = true;
-  // });
+  $(".letters-seen-symbol").text(LETTERS_SEEN_SYMBOL);
+
+  // The first use affects the score, so ask before showing the letters.
+  // Once the game is over the score is final and there's nothing to warn about.
+  $(".possible-letters-button").on("click", function () {
+    this.blur(); // Otherwise pressing Enter to guess would click it again
+    if (lettersSeen || gameOver) {
+      $("#poss-letters").collapse("toggle");
+    } else {
+      $("#lettersModal").modal("show");
+    }
+  });
+
+  $(".confirm-letters").on("click", function () {
+    lettersSeen = true;
+    $("#poss-letters").collapse("show");
+  });
 
   $(".color-key-button").on("click", function () {
     $(this).toggleClass("selected");
@@ -330,7 +351,6 @@ function shareScore(won) {
 
   var gameNum;
   var scoreVal;
-  // var gameMods = " ";
   var showGuesses = "";
 
   const millisecondsInADay = 24 * 60 * 60 * 1000;
@@ -342,12 +362,6 @@ function shareScore(won) {
   if (!won) {
     scoreVal = "X";
   }
-
-  // if (lettersSeen)
-  // {
-  //   console.log("*");
-  //   gameMods = "°";
-  // }
 
   for (var i = 0; i < allGuesses.length; i++) {
     for (var j = 0; j < allGuesses[i].length; j++) {
@@ -372,7 +386,7 @@ function shareScore(won) {
     " " +
     scoreVal +
     "/6" +
-    // gameMods +
+    (lettersSeen ? LETTERS_SEEN_SYMBOL : "") +
     "\n" +
     showGuesses;
 

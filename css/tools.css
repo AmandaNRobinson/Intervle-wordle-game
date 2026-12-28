@@ -15,7 +15,8 @@
 }
 
 .color-key-button,
-.possible-letters-button {
+.possible-letters-button,
+.confirm-letters {
   border-width: 2px;
   font-weight: bold;
 }
@@ -33,12 +34,14 @@
   color: white;
 }
 
-.possible-letters-button {
+.possible-letters-button,
+.confirm-letters {
   border-color: var(--color-blue);
   color: var(--color-blue);
 }
 
-.possible-letters-button:hover {
+.possible-letters-button:hover,
+.confirm-letters:hover {
   border-color: var(--color-blue);
   background-color: var(--color-blue);
   color: white;
